@@ -41,7 +41,7 @@ import type { TrabajoUI } from "../services/trabajos";
 import { formatearDistancia } from "../utils/functionsTrabajos";
 import {
   obtenerCoordenadasTrabajo,
-  darkMapStyle,
+  lightMapStyle,
   SANTIAGO_REGION_DEFAULT,
 } from "../utils/mapUtils";
 
@@ -397,7 +397,7 @@ export default function MapaScreen() {
         ref={mapRef}
         style={styles.map}
         provider={PROVIDER_DEFAULT}
-        customMapStyle={darkMapStyle}
+        customMapStyle={lightMapStyle}
         initialRegion={
           userLocation
             ? {
@@ -441,7 +441,11 @@ export default function MapaScreen() {
                   ]}
                 >
                   {isDestacado && (
-                    <Ionicons name="star" size={11} color="#eab308" />
+                    <Ionicons
+                      name="star"
+                      size={11}
+                      color={isSelected ? "#FFFFFF" : "#F59E0B"}
+                    />
                   )}
                   <Text
                     style={[

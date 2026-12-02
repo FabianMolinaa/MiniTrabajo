@@ -69,7 +69,7 @@ export default function ResumenPerfil({
           style={styles.creditsPillTop}
           onPress={onAbrirCreditos}
         >
-          <Ionicons name="sparkles" size={13} color="#eab308" />
+          <Ionicons name="sparkles" size={13} color={colors.accentBlue} />
           <Text style={styles.creditsPillText}>
             {textoSaldo}
           </Text>

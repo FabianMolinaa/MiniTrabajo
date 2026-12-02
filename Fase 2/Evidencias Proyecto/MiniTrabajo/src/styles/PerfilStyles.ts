@@ -31,15 +31,15 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 5,
-    backgroundColor: 'rgba(234, 179, 8, 0.12)',
+    backgroundColor: colors.accentBlueBg,
     paddingHorizontal: 9,
     paddingVertical: 4,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: 'rgba(234, 179, 8, 0.3)',
+    borderColor: 'rgba(231, 94, 53, 0.25)',
   },
   creditsPillText: {
-    color: '#eab308',
+    color: colors.accentBlue,
     fontSize: 11,
     fontWeight: '700',
   },
@@ -176,7 +176,7 @@ export const styles = StyleSheet.create({
     borderRadius: 14,
     backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: '#3f1d24',
+    borderColor: 'rgba(239, 68, 68, 0.28)',
   },
   logoutText: {
     color: '#ef4444',
@@ -187,7 +187,7 @@ export const styles = StyleSheet.create({
   // Modales
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.72)',
+    backgroundColor: 'rgba(0, 0, 0, 0.45)',
     justifyContent: 'flex-end',
   },
   modalBackdropTouch: {
@@ -305,7 +305,7 @@ export const styles = StyleSheet.create({
     color: colors.accentBlue,
   },
   taskMonto: {
-    color: colors.accentGreen,
+    color: colors.accentPrice,
     fontSize: 14,
     fontWeight: '700',
   },
@@ -416,7 +416,7 @@ export const styles = StyleSheet.create({
   // Submodales
   subModalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.75)',
+    backgroundColor: 'rgba(0, 0, 0, 0.45)',
     justifyContent: 'center',
     paddingHorizontal: 20,
   },
@@ -789,7 +789,7 @@ export const styles = StyleSheet.create({
   balanceNumber: {
     fontSize: 24,
     fontWeight: '800',
-    color: '#eab308',
+    color: colors.textPrimary,
     marginVertical: 4,
   },
   balanceSubtext: {
@@ -811,8 +811,8 @@ export const styles = StyleSheet.create({
     position: 'relative',
   },
   packageCardPopular: {
-    borderColor: '#eab308',
-    backgroundColor: 'rgba(234, 179, 8, 0.05)',
+    borderColor: colors.accentBlue,
+    backgroundColor: colors.accentBlueBg,
   },
   packageInfo: {
     flex: 1,
@@ -1062,12 +1062,12 @@ export const styles = StyleSheet.create({
   },
   reviewModalTargetBadge: {
     alignSelf: 'flex-start',
-    backgroundColor: 'rgba(56, 189, 248, 0.15)',
+    backgroundColor: colors.accentBlueBg,
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: 'rgba(56, 189, 248, 0.3)',
+    borderColor: 'rgba(231, 94, 53, 0.28)',
     marginBottom: 12,
   },
   reviewModalTargetBadgeText: {
@@ -1085,7 +1085,7 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     fontSize: 13,
     fontWeight: '700',
-    color: '#eab308',
+    color: '#D97706',
     marginBottom: 14,
   },
   reviewInputBox: {
@@ -1107,7 +1107,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#1d4ed8',
+    backgroundColor: colors.accentBlue,
     height: 46,
     borderRadius: 14,
     gap: 8,
@@ -1120,9 +1120,9 @@ export const styles = StyleSheet.create({
   btnReviewAction: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(234, 179, 8, 0.18)',
+    backgroundColor: 'rgba(245, 158, 11, 0.14)',
     borderWidth: 1,
-    borderColor: 'rgba(234, 179, 8, 0.4)',
+    borderColor: 'rgba(245, 158, 11, 0.35)',
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: 8,
@@ -1132,7 +1132,7 @@ export const styles = StyleSheet.create({
   btnReviewActionText: {
     fontSize: 11,
     fontWeight: '700',
-    color: '#eab308',
+    color: '#D97706',
   },
   badgeReviewedTag: {
     flexDirection: 'row',

@@ -509,7 +509,7 @@ export default function PublicarScreen() {
           <View style={styles.headerRow}>
             <Text style={styles.sectionHeader}>Detalles del trabajo</Text>
             <View style={styles.creditsBadge}>
-              <Ionicons name="sparkles" size={13} color="#eab308" />
+              <Ionicons name="sparkles" size={13} color={colors.accentBlue} />
               <Text style={styles.creditsText}>
                 {cargandoSaldo
                   ? "Actualizando saldo…"
@@ -787,7 +787,11 @@ export default function PublicarScreen() {
                 <Ionicons
                   name={destacarConCreditos ? "flash" : "flash-outline"}
                   size={18}
-                  color={destacarConCreditos ? "#eab308" : colors.textSecondary}
+                  color={
+                    destacarConCreditos
+                      ? colors.accentBlue
+                      : colors.textSecondary
+                  }
                 />
                 <Text style={styles.promoTitle}>Destacar publicación</Text>
                 <View style={styles.promoCostBadge}>
@@ -804,11 +808,11 @@ export default function PublicarScreen() {
                 }
                 onValueChange={handleToggleDestacar}
                 trackColor={{
-                  false: colors.surfaceLight,
+                  false: colors.border,
                   true: colors.accentBlueBg,
                 }}
                 thumbColor={
-                  destacarConCreditos ? colors.accentBlue : colors.textMuted
+                  destacarConCreditos ? colors.accentBlue : "#FFFFFF"
                 }
               />
             </View>
@@ -1038,7 +1042,7 @@ export default function PublicarScreen() {
                 <View style={styles.summaryRow}>
                   <Text style={styles.summaryKey}>Pago referencial:</Text>
                   <Text
-                    style={[styles.summaryVal, { color: colors.accentGreen }]}
+                    style={[styles.summaryVal, { color: colors.accentPrice }]}
                   >
                     {formatearMonedaCLP(resumenExito.monto)}
                   </Text>
@@ -1046,7 +1050,7 @@ export default function PublicarScreen() {
                 {resumenExito.destacado && (
                   <View style={styles.summaryRow}>
                     <Text style={styles.summaryKey}>Créditos usados:</Text>
-                    <Text style={[styles.summaryVal, { color: "#eab308" }]}>
+                    <Text style={[styles.summaryVal, { color: colors.accentBlue }]}>
                       -{COSTO_DESTACAR} créditos
                     </Text>
                   </View>

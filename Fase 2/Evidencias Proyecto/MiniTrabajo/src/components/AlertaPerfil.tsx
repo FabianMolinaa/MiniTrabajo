@@ -42,8 +42,8 @@ export default function AlertaPerfil({
                     : alerta.tipo === "error"
                       ? "rgba(239, 68, 68, 0.15)"
                       : alerta.tipo === "confirmar"
-                        ? "rgba(234, 179, 8, 0.15)"
-                        : "rgba(59, 130, 246, 0.15)",
+                        ? "rgba(245, 158, 11, 0.14)"
+                        : colors.accentBlueBg,
               },
             ]}
           >

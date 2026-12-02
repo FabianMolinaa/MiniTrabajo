@@ -1,5 +1,5 @@
 import { View } from "react-native";
-import { NavigationContainer, DarkTheme } from "@react-navigation/native";
+import { NavigationContainer, DefaultTheme } from "@react-navigation/native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
 import { colors } from "./src/theme/colors";
@@ -10,13 +10,15 @@ import NavegacionPrincipal from "./src/navigation/NavegacionPrincipal";
 import AuthScreen from "./src/screens/AuthScreen";
 import { FiltrosProvider } from "./src/context/FiltrosContext";
 
-const MyDarkTheme = {
-  ...DarkTheme,
+const MyLightTheme = {
+  ...DefaultTheme,
   colors: {
-    ...DarkTheme.colors,
+    ...DefaultTheme.colors,
+    primary: colors.accentBlue,
     background: colors.background,
-    card: colors.navBarBackground,
+    card: colors.surface,
     text: colors.textPrimary,
+    border: colors.border,
   },
 };
 
@@ -39,9 +41,9 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
-      <StatusBar style="light" />
+      <StatusBar style="dark" />
       <FiltrosProvider key={session?.user?.id ?? "sin-sesion"}>
-        <NavigationContainer theme={MyDarkTheme}>
+        <NavigationContainer theme={MyLightTheme}>
         {session && session.user ? (
           <NavegacionPrincipal usuarioId={session.user.id} />
         ) : (

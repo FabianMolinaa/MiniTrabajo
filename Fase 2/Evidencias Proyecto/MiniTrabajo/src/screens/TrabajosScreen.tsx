@@ -582,7 +582,7 @@ export default function TrabajosScreen() {
         <View
           style={[
             styles.statusTag,
-            { backgroundColor: "rgba(59, 130, 246, 0.15)" },
+            { backgroundColor: colors.accentBlueBg },
           ]}
         >
           <Text
@@ -756,7 +756,7 @@ export default function TrabajosScreen() {
               >
                 {item.destacado && (
                   <View style={styles.featuredBadgeTop}>
-                    <Ionicons name="flash" size={11} color="#000000" />
+                    <Ionicons name="flash" size={11} color="#FFFFFF" />
                     <Text style={styles.featuredBadgeText}>DESTACADO</Text>
                   </View>
                 )}
@@ -1784,7 +1784,7 @@ export default function TrabajosScreen() {
                               ? "rgba(239, 68, 68, 0.15)"
                               : alerta.tipo === "confirmar"
                                 ? "rgba(234, 179, 8, 0.15)"
-                                : "rgba(59, 130, 246, 0.15)",
+                                : colors.accentBlueBg,
                       },
                     ]}
                   >
