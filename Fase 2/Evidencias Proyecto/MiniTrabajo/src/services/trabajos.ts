@@ -197,8 +197,12 @@ export const fetchTrabajosMuro = async (
     const comunaValida = esUbicacionEnRM(comunaLat, comunaLng);
 
     let distanciaKm: number | null = null;
+    // Si el trabajo no tiene GPS propio, se usa el centro de su comuna.
+    const puntoTrabajo =
+      gps ??
+      (comunaValida ? { latitude: comunaLat, longitude: comunaLng } : null);
     if (
-      gps &&
+      puntoTrabajo &&
       coordsUsuario &&
       Number.isFinite(coordsUsuario.latitude) &&
       Number.isFinite(coordsUsuario.longitude)
@@ -206,8 +210,8 @@ export const fetchTrabajosMuro = async (
       distanciaKm = calcularDistanciaKm(
         coordsUsuario.latitude,
         coordsUsuario.longitude,
-        gps.latitude,
-        gps.longitude,
+        puntoTrabajo.latitude,
+        puntoTrabajo.longitude,
       );
     }
 

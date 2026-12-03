@@ -28,6 +28,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useFocusEffect } from "@react-navigation/native";
 
 import { colors } from "../theme/colors";
+import GaleriaFotos from "../components/GaleriaFotos";
 import {
   useFiltros,
   MONTO_MIN_BASE,
@@ -263,6 +264,25 @@ export default function MapaScreen() {
     }
   };
 
+  const handleSeleccionarRadio = async (valor: number | null) => {
+    if (valor === null || radioDistanciaKm === valor) {
+      setRadioDistanciaKm(null);
+      return;
+    }
+    if (!userLocationRef.current) {
+      const coords = await obtenerUbicacionUsuario(false);
+      if (!coords) {
+        Alert.alert(
+          "Ubicación no disponible",
+          "Para filtrar por distancia necesitamos tu ubicación aproximada. Revisa el permiso de ubicación y que el GPS esté activado.",
+        );
+        return;
+      }
+      await cargarDatos(coords);
+    }
+    setRadioDistanciaKm(valor);
+  };
+
   const handlePostular = async (trabajo: TrabajoUI) => {
     if (!usuarioId) {
       Alert.alert(
@@ -371,15 +391,10 @@ export default function MapaScreen() {
       (montoMinimo === MONTO_MIN_BASE || t.montoRaw >= montoMinimo) &&
       (montoMaximo >= MONTO_MAX_BASE || t.montoRaw <= montoMaximo);
 
-    let coincideRadio = true;
-    if (radioDistanciaKm !== null) {
-      if (t.distanciaKm != null) {
-        coincideRadio = t.distanciaKm <= radioDistanciaKm;
-      } else {
-        coincideRadio =
-          comunaSelId !== "todas" ? t.comunaId === comunaSelId : true;
-      }
-    }
+    // Sin distancia conocida no se puede asegurar que esté dentro del radio.
+    const coincideRadio =
+      radioDistanciaKm === null ||
+      (t.distanciaKm != null && t.distanciaKm <= radioDistanciaKm);
 
     return (
       coincideBusqueda &&
@@ -792,34 +807,7 @@ export default function MapaScreen() {
                     {trabajoSeleccionado.titulo}
                   </Text>
 
-                  {trabajoSeleccionado.imagenes &&
-                    trabajoSeleccionado.imagenes.length > 0 && (
-                      <View style={styles.detailImagesContainer}>
-                        <Text style={styles.detailSectionTitle}>
-                          Fotos adjuntas ({trabajoSeleccionado.imagenes.length})
-                        </Text>
-                        <ScrollView
-                          horizontal
-                          showsHorizontalScrollIndicator={false}
-                          style={styles.detailImagesScroll}
-                        >
-                          {trabajoSeleccionado.imagenes.map((imgUri, idx) => {
-                            const cleanUri = String(imgUri)
-                              .replace(/[{}"']/g, "")
-                              .trim();
-                            return (
-                              <View key={idx} style={styles.detailImageCard}>
-                                <Image
-                                  source={{ uri: cleanUri }}
-                                  style={styles.detailImage}
-                                  resizeMode="cover"
-                                />
-                              </View>
-                            );
-                          })}
-                        </ScrollView>
-                      </View>
-                    )}
+                  <GaleriaFotos imagenes={trabajoSeleccionado.imagenes} />
 
                   <View style={styles.detailMetaCard}>
                     <View style={styles.detailMetaItem}>
@@ -1031,7 +1019,7 @@ export default function MapaScreen() {
                         styles.stepItem,
                         isActive && styles.stepItemActive,
                       ]}
-                      onPress={() => setRadioDistanciaKm(opt.valor)}
+                      onPress={() => void handleSeleccionarRadio(opt.valor)}
                     >
                       <Text
                         style={[

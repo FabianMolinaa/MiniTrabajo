@@ -3,6 +3,7 @@ import { Ionicons } from "@expo/vector-icons";
 import type { MiPublicacion } from "../services/trabajos";
 import type { PostulanteBD } from "../services/postulaciones";
 import { colors } from "../theme/colors";
+import GaleriaFotos from "./GaleriaFotos";
 import { styles } from "../styles/PerfilStyles";
 
 interface PostulantesPerfilProps {
@@ -64,6 +65,8 @@ export default function PostulantesPerfil({
                   />
                 </TouchableOpacity>
               </View>
+
+              <GaleriaFotos imagenes={tareaSeleccionada.imagenes} />
 
               {/* ACCIONES DEL CONTRATADOR CUANDO LA TAREA ESTÁ EN PROGRESO O COMPLETADA */}
               {tareaSeleccionada.estado === "aceptado" && (
