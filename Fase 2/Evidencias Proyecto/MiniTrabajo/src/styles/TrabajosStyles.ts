@@ -18,7 +18,7 @@ export const styles = StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: colors.surfaceLight,
+    backgroundColor: colors.surface,
     borderRadius: 20,
     paddingHorizontal: 14,
     height: 44,
@@ -36,7 +36,7 @@ export const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: colors.surfaceLight,
+    backgroundColor: colors.surface,
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1,
@@ -69,8 +69,8 @@ export const styles = StyleSheet.create({
     position: 'relative',
   },
   cardFeatured: {
-    borderColor: '#eab308',
-    backgroundColor: 'rgba(234, 179, 8, 0.03)',
+    borderColor: '#F59E0B',
+    backgroundColor: '#FFFDF7',
   },
   featuredBadgeTop: {
     position: 'absolute',
@@ -79,7 +79,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 3,
-    backgroundColor: '#eab308',
+    backgroundColor: '#F59E0B',
     paddingHorizontal: 7,
     paddingVertical: 2,
     borderRadius: 6,
@@ -87,7 +87,7 @@ export const styles = StyleSheet.create({
   featuredBadgeText: {
     fontSize: 9,
     fontWeight: '800',
-    color: '#000000',
+    color: '#FFFFFF',
   },
   cardHeader: {
     flexDirection: 'row',
@@ -133,10 +133,10 @@ export const styles = StyleSheet.create({
     borderRadius: 6,
   },
   statusTagPending: {
-    backgroundColor: 'rgba(234, 179, 8, 0.15)',
+    backgroundColor: 'rgba(245, 158, 11, 0.14)',
   },
   statusTagPendingText: {
-    color: '#eab308',
+    color: '#D97706',
     fontSize: 10,
     fontWeight: '700',
   },
@@ -165,7 +165,7 @@ export const styles = StyleSheet.create({
     fontWeight: '700',
   },
   cardMonto: {
-    color: colors.accentGreen,
+    color: colors.accentPrice,
     fontSize: 16,
     fontWeight: '700',
   },
@@ -210,7 +210,7 @@ export const styles = StyleSheet.create({
   },
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.72)',
+    backgroundColor: 'rgba(0, 0, 0, 0.45)',
     justifyContent: 'flex-end',
   },
   modalSheet: {
@@ -336,7 +336,7 @@ export const styles = StyleSheet.create({
   rangeValueText: {
     fontSize: 13,
     fontWeight: '700',
-    color: colors.accentGreen,
+    color: colors.accentPrice,
   },
   rangeTrackWrap: {
     height: 36,
@@ -345,13 +345,13 @@ export const styles = StyleSheet.create({
   },
   rangeTrackBackground: {
     height: 6,
-    backgroundColor: colors.surfaceLight,
+    backgroundColor: colors.border,
     borderRadius: 3,
     width: '100%',
   },
   rangeTrackFill: {
     height: 6,
-    backgroundColor: colors.accentGreen,
+    backgroundColor: colors.accentPrice,
     borderRadius: 3,
     position: 'absolute',
   },
@@ -369,11 +369,11 @@ export const styles = StyleSheet.create({
     borderRadius: 11,
     backgroundColor: '#ffffff',
     borderWidth: 3,
-    borderColor: colors.accentGreen,
+    borderColor: colors.accentPrice,
     elevation: 4,
     shadowColor: '#000000',
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.25,
+    shadowOpacity: 0.2,
     shadowRadius: 3,
   },
   sheetFooter: {
@@ -413,7 +413,7 @@ export const styles = StyleSheet.create({
   },
   dropdownOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.75)',
+    backgroundColor: 'rgba(0, 0, 0, 0.45)',
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 24,
@@ -523,7 +523,7 @@ export const styles = StyleSheet.create({
   detailPrice: {
     fontSize: 17,
     fontWeight: '800',
-    color: colors.accentGreen,
+    color: colors.accentPrice,
     marginTop: 2,
   },
   detailComuna: {
@@ -613,16 +613,16 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'rgba(234, 179, 8, 0.1)',
+    backgroundColor: 'rgba(245, 158, 11, 0.12)',
     padding: 14,
     borderRadius: 14,
     gap: 10,
     borderWidth: 1,
-    borderColor: 'rgba(234, 179, 8, 0.3)',
+    borderColor: 'rgba(245, 158, 11, 0.3)',
   },
   pendingActionText: {
     flex: 1,
-    color: '#eab308',
+    color: '#D97706',
     fontSize: 12,
     fontWeight: '600',
   },
@@ -681,17 +681,17 @@ export const styles = StyleSheet.create({
   lockedWarningWrap: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(234, 179, 8, 0.12)',
+    backgroundColor: 'rgba(245, 158, 11, 0.12)',
     padding: 10,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: 'rgba(234, 179, 8, 0.3)',
+    borderColor: 'rgba(245, 158, 11, 0.3)',
     gap: 8,
   },
   lockedWarningText: {
     flex: 1,
     fontSize: 11,
-    color: '#eab308',
+    color: '#D97706',
     fontWeight: '600',
     lineHeight: 15,
   },
@@ -799,7 +799,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 5,
     marginTop: 6,
-    backgroundColor: 'rgba(234, 179, 8, 0.12)',
+    backgroundColor: 'rgba(245, 158, 11, 0.14)',
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: 10,
@@ -807,7 +807,7 @@ export const styles = StyleSheet.create({
   solicitanteRatingText: {
     fontSize: 12,
     fontWeight: '700',
-    color: '#eab308',
+    color: '#D97706',
   },
   solicitanteAboutBox: {
     backgroundColor: colors.surfaceLight,

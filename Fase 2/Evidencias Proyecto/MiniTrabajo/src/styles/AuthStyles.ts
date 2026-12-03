@@ -23,12 +23,16 @@ export const styles = StyleSheet.create({
     width: 58,
     height: 58,
     borderRadius: 20,
-    backgroundColor: colors.surfaceLight,
+    backgroundColor: colors.surface,
     borderWidth: 1,
     borderColor: colors.border,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 12,
+  },
+  logoImage: {
+    width: 42,
+    height: 42,
   },
   title: {
     fontSize: 26,
@@ -45,7 +49,7 @@ export const styles = StyleSheet.create({
   },
   segmentContainer: {
     flexDirection: 'row',
-    backgroundColor: colors.surface,
+    backgroundColor: colors.surfaceLight,
     borderRadius: 14,
     padding: 4,
     borderWidth: 1,
@@ -60,7 +64,7 @@ export const styles = StyleSheet.create({
     borderRadius: 10,
   },
   segmentBtnActive: {
-    backgroundColor: colors.surfaceLight,
+    backgroundColor: colors.surface,
     borderWidth: 1,
     borderColor: colors.border,
   },
@@ -100,11 +104,11 @@ export const styles = StyleSheet.create({
   },
   inputWrapperFocused: {
     borderColor: colors.accentBlue,
-    backgroundColor: '#161d26',
+    backgroundColor: colors.surface,
   },
   inputWrapperError: {
     borderColor: '#ef4444',
-    backgroundColor: '#1f1315',
+    backgroundColor: '#FEF2F2',
   },
   inputIcon: {
     marginRight: 8,
@@ -157,7 +161,7 @@ export const styles = StyleSheet.create({
     color: colors.textMuted,
   },
   reqTextOk: {
-    color: '#22c55e',
+    color: colors.accentGreen,
     fontWeight: '600',
   },
   btnSubmit: {
@@ -191,10 +195,19 @@ export const styles = StyleSheet.create({
   },
   modalBackdrop: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.78)',
+    backgroundColor: 'rgba(0, 0, 0, 0.45)',
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 24,
+  },
+  modalScroll: {
+    width: '100%',
+  },
+  modalScrollContent: {
+    flexGrow: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingVertical: 24,
   },
   feedbackCard: {
     width: '100%',
@@ -271,7 +284,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   btnModalOkText: {
-    color: colors.textPrimary,
+    color: '#ffffff',
     fontSize: 14,
     fontWeight: '700',
   },

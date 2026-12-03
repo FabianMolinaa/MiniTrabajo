@@ -20,6 +20,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { WebView } from 'react-native-webview';
 
 import ResultadoCompra from './ResultadoCompra';
+import { colors } from '../theme/colors';
 
 import {
   crearORecuperarPago,
@@ -188,7 +189,7 @@ export default function PagoWebpay({
           onPress={() => void onCerrar()}
           style={s.boton}
         >
-          <Text style={s.botonTexto}>Mis créditos</Text>
+          <Text style={s.botonSecundarioTexto}>Mis créditos</Text>
         </TouchableOpacity>
       </View>
 
@@ -216,7 +217,7 @@ export default function PagoWebpay({
 
       {cargando ? (
         <View style={s.centro}>
-          <ActivityIndicator color="#38bdf8" />
+          <ActivityIndicator color={colors.accentBlue} />
           <Text style={s.texto}>Preparando tu compra…</Text>
         </View>
       ) : pendiente && source && paqueteId !== null ? (
@@ -238,7 +239,7 @@ export default function PagoWebpay({
           renderLoading={() => (
             <ActivityIndicator
               style={s.cargandoWeb}
-              color="#38bdf8"
+              color={colors.accentBlue}
             />
           )}
           onLoadStart={event => {
@@ -284,7 +285,7 @@ export default function PagoWebpay({
           <ScrollView contentContainerStyle={s.resultado}>
             {verificando && (
               <ActivityIndicator
-                color="#38bdf8"
+                color={colors.accentBlue}
                 accessibilityLabel="Verificando compra"
               />
             )}
@@ -306,7 +307,7 @@ export default function PagoWebpay({
               style={s.boton}
               onPress={onVerHistorial}
             >
-              <Text style={s.botonTexto}>
+              <Text style={s.botonSecundarioTexto}>
                 Ver historial de compras
               </Text>
             </TouchableOpacity>
@@ -333,7 +334,7 @@ export default function PagoWebpay({
 const s = StyleSheet.create({
   pantalla: {
     flex: 1,
-    backgroundColor: '#0d1117',
+    backgroundColor: colors.background,
     paddingBottom: 110,
   },
   cabecera: {
@@ -344,17 +345,17 @@ const s = StyleSheet.create({
     gap: 8,
   },
   titulo: {
-    color: '#f0f6fc',
+    color: colors.textPrimary,
     fontSize: 18,
     fontWeight: '700',
   },
   texto: {
-    color: '#f0f6fc',
+    color: colors.textPrimary,
     textAlign: 'center',
     marginVertical: 8,
   },
   secundario: {
-    color: '#a7b3c2',
+    color: colors.textSecondary,
     textAlign: 'center',
     fontSize: 12,
   },
@@ -364,22 +365,29 @@ const s = StyleSheet.create({
   },
   aviso: {
     padding: 12,
-    color: '#fbbf24',
-    backgroundColor: '#161b22',
+    color: '#B45309',
+    backgroundColor: '#FFFBEB',
   },
   boton: {
-    backgroundColor: '#21262d',
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.border,
     padding: 10,
     borderRadius: 8,
   },
   botonPrincipal: {
-    backgroundColor: '#0369a1',
+    backgroundColor: colors.accentBlue,
     margin: 10,
     padding: 14,
     borderRadius: 10,
   },
   botonTexto: {
-    color: '#fff',
+    color: '#ffffff',
+    fontWeight: '600',
+    textAlign: 'center',
+  },
+  botonSecundarioTexto: {
+    color: colors.textPrimary,
     fontWeight: '600',
     textAlign: 'center',
   },

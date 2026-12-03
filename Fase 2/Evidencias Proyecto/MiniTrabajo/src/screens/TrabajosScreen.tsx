@@ -20,7 +20,9 @@ import { abrirWhatsAppTrabajo } from "../services/contactos";
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import * as Location from "expo-location";
+import { solicitarPermisoUbicacionAproximada } from "../services/permisosUbicacion";
 import { colors } from "../theme/colors";
+import GaleriaFotos from "../components/GaleriaFotos";
 import {
   useFiltros,
   MONTO_MIN_BASE,
@@ -176,26 +178,46 @@ export default function TrabajosScreen() {
     setCargandoSolicitante(false);
   }, [cargando, errorTrabajos, trabajos, trabajoSeleccionado]);
 
+  const obtenerCoordenadasUsuario = useCallback(
+    async (solicitarPermiso: boolean) => {
+      try {
+        let granted: boolean;
+        if (solicitarPermiso) {
+          granted = (await solicitarPermisoUbicacionAproximada()).granted;
+        } else {
+          granted =
+            (await Location.getForegroundPermissionsAsync()).status ===
+            "granted";
+        }
+        if (!granted) return null;
+
+        const pos =
+          (await Location.getLastKnownPositionAsync().catch(() => null)) ??
+          (await Location.getCurrentPositionAsync({
+            accuracy: Location.Accuracy.Balanced,
+          }).catch(() => null));
+        if (!pos) return null;
+
+        const coords = {
+          latitude: pos.coords.latitude,
+          longitude: pos.coords.longitude,
+        };
+        coordenadasUsuarioRef.current = coords;
+        return coords;
+      } catch {
+        return null;
+      }
+    },
+    [],
+  );
+
   useFocusEffect(
     useCallback(() => {
       let activo = true;
       (async () => {
-        let coords = coordenadasUsuarioRef.current;
-        try {
-          const { status } = await Location.getForegroundPermissionsAsync();
-          if (status === "granted") {
-            const pos = await Location.getLastKnownPositionAsync().catch(
-              () => null,
-            );
-            if (pos && activo) {
-              coords = {
-                latitude: pos.coords.latitude,
-                longitude: pos.coords.longitude,
-              };
-              coordenadasUsuarioRef.current = coords;
-            }
-          }
-        } catch {}
+        const coords =
+          (await obtenerCoordenadasUsuario(false)) ??
+          coordenadasUsuarioRef.current;
         if (activo) {
           await cargarDatos(coords);
         }
@@ -203,8 +225,28 @@ export default function TrabajosScreen() {
       return () => {
         activo = false;
       };
-    }, [cargarDatos]),
+    }, [cargarDatos, obtenerCoordenadasUsuario]),
   );
+
+  const handleSeleccionarRadio = async (valor: number | null) => {
+    if (valor === null || radioDistanciaKm === valor) {
+      setRadioDistanciaKm(null);
+      return;
+    }
+    if (!coordenadasUsuarioRef.current) {
+      const coords = await obtenerCoordenadasUsuario(true);
+      if (!coords) {
+        dispararAlerta(
+          "Ubicación no disponible",
+          "Para filtrar por distancia necesitamos tu ubicación aproximada. Revisa el permiso de ubicación y que el GPS esté activado.",
+          "error",
+        );
+        return;
+      }
+      await cargarDatos(coords);
+    }
+    setRadioDistanciaKm(valor);
+  };
 
   const onRefresh = useCallback(() => {
     setRefrescando(true);
@@ -286,15 +328,10 @@ export default function TrabajosScreen() {
       (montoMinimo === MONTO_MIN_BASE || t.montoRaw >= montoMinimo) &&
       (montoMaximo >= MONTO_MAX_BASE || t.montoRaw <= montoMaximo);
 
-    let coincideRadio = true;
-    if (radioDistanciaKm !== null) {
-      if (t.distanciaKm != null) {
-        coincideRadio = t.distanciaKm <= radioDistanciaKm;
-      } else {
-        coincideRadio =
-          comunaSelId !== "todas" ? t.comunaId === comunaSelId : true;
-      }
-    }
+    // Sin distancia conocida no se puede asegurar que esté dentro del radio.
+    const coincideRadio =
+      radioDistanciaKm === null ||
+      (t.distanciaKm != null && t.distanciaKm <= radioDistanciaKm);
 
     return (
       coincideBusqueda &&
@@ -582,7 +619,7 @@ export default function TrabajosScreen() {
         <View
           style={[
             styles.statusTag,
-            { backgroundColor: "rgba(59, 130, 246, 0.15)" },
+            { backgroundColor: colors.accentBlueBg },
           ]}
         >
           <Text
@@ -756,7 +793,7 @@ export default function TrabajosScreen() {
               >
                 {item.destacado && (
                   <View style={styles.featuredBadgeTop}>
-                    <Ionicons name="flash" size={11} color="#000000" />
+                    <Ionicons name="flash" size={11} color="#FFFFFF" />
                     <Text style={styles.featuredBadgeText}>DESTACADO</Text>
                   </View>
                 )}
@@ -875,40 +912,9 @@ export default function TrabajosScreen() {
                               {trabajoSeleccionado.titulo}
                             </Text>
 
-                            {trabajoSeleccionado.imagenes &&
-                              trabajoSeleccionado.imagenes.length > 0 && (
-                                <View style={styles.detailImagesContainer}>
-                                  <Text style={styles.detailSectionTitle}>
-                                    Fotos adjuntas (
-                                    {trabajoSeleccionado.imagenes.length})
-                                  </Text>
-                                  <ScrollView
-                                    horizontal
-                                    showsHorizontalScrollIndicator={false}
-                                    style={styles.detailImagesScroll}
-                                  >
-                                    {trabajoSeleccionado.imagenes.map(
-                                      (imgUri, idx) => {
-                                        const cleanUri = String(imgUri)
-                                          .replace(/[{}"']/g, "")
-                                          .trim();
-                                        return (
-                                          <View
-                                            key={idx}
-                                            style={styles.detailImageCard}
-                                          >
-                                            <Image
-                                              source={{ uri: cleanUri }}
-                                              style={styles.detailImage}
-                                              resizeMode="cover"
-                                            />
-                                          </View>
-                                        );
-                                      },
-                                    )}
-                                  </ScrollView>
-                                </View>
-                              )}
+                            <GaleriaFotos
+                              imagenes={trabajoSeleccionado.imagenes}
+                            />
 
                             <View style={styles.detailMetaCard}>
                               <View style={styles.detailMetaItem}>
@@ -1535,7 +1541,7 @@ export default function TrabajosScreen() {
                               styles.stepItem,
                               isActive && styles.stepItemActive,
                             ]}
-                            onPress={() => setRadioDistanciaKm(opt.valor)}
+                            onPress={() => void handleSeleccionarRadio(opt.valor)}
                           >
                             <Text
                               style={[
@@ -1784,7 +1790,7 @@ export default function TrabajosScreen() {
                               ? "rgba(239, 68, 68, 0.15)"
                               : alerta.tipo === "confirmar"
                                 ? "rgba(234, 179, 8, 0.15)"
-                                : "rgba(59, 130, 246, 0.15)",
+                                : colors.accentBlueBg,
                       },
                     ]}
                   >

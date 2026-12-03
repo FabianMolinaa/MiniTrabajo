@@ -1,23 +1,24 @@
 export const colors = {
-    // Fondos
-    background: '#0d0f12', // Fondo general de la app
-    surface: '#141820',    // Fondo de tarjetas y elementos
-    surfaceLight: '#1b1f26', // Fondo de inputs / barra de búsqueda
-    border: '#242a35',     // Bordes sutiles
+    // Fondos (Tema claro)
+    background: '#F9FAF9',       // Fondo general de la app
+    surface: '#FFFFFF',          // Fondo de tarjetas y elementos
+    surfaceLight: '#F4F4F2',     // Fondo de inputs / barra de búsqueda
+    border: '#E7E5E4',           // Bordes sutiles
 
     // Textos
-    textPrimary: '#ffffff',
-    textSecondary: '#9ca3af',
-    textMuted: '#6b7280',
+    textPrimary: '#1C1917',
+    textSecondary: '#78716C',
+    textMuted: '#8C857E',
 
     // Barra de navegación flotante
-    navBarBackground: '#000000',
-    navBarPillActive: '#1f242d',
-    navBarBorder: '#1f242d',
+    navBarBackground: '#FFFFFF',
+    navBarPillActive: '#FDF2EE',
+    navBarBorder: '#E7E5E4',
 
     // Colores de acento / acción
-    accentBlue: '#60a5fa',
-    accentBlueBg: '#1e2638',
-    accentGreen: '#4ade80', // Montos / dinero
-    accentLight: '#ffffff',
+    accentBlue: '#E75E35',       // Naranja principal (botones, tabs activos, acentos)
+    accentBlueBg: '#FDF2EE',     // Fondo suave naranja (badges, pills, íconos)
+    accentGreen: '#16A34A',      // Estados exitosos / aprobados
+    accentPrice: '#E75E35',      // Montos / dinero
+    accentLight: '#FFFFFF',
 };

@@ -61,13 +61,13 @@ export default function BarraPestanas({ state, descriptors, navigation }: Bottom
                 <Ionicons
                   name={iconName}
                   size={20}
-                  color={isFocused ? colors.textPrimary : colors.textMuted}
+                  color={isFocused ? colors.accentBlue : colors.textMuted}
                 />
               </View>
               <Text
                 style={[
                   styles.tabLabel,
-                  { color: isFocused ? colors.textPrimary : colors.textMuted },
+                  { color: isFocused ? colors.accentBlue : colors.textMuted },
                 ]}
               >
                 {route.name}

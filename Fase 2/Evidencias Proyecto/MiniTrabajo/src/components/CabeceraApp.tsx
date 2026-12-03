@@ -1,4 +1,4 @@
-import { View, Text, TouchableOpacity } from "react-native";
+import { View, Text, TouchableOpacity, Image } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { colors } from "../theme/colors";
 import { styles } from "../styles/AppStyles";
@@ -8,7 +8,11 @@ export function TituloCabecera({ titulo }: { titulo: string }) {
   return (
     <View style={styles.headerLeftContainer}>
       <View style={styles.logoPlaceholder}>
-        <Ionicons name="flash" size={18} color={colors.accentBlue} />
+        <Image
+          source={require("../../assets/logo.png")}
+          style={styles.logoImage}
+          resizeMode="contain"
+        />
       </View>
       <Text style={styles.topBarTitle}>{titulo}</Text>
     </View>

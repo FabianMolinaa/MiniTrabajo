@@ -5,6 +5,9 @@ import {
   TouchableOpacity,
   ActivityIndicator,
   StyleSheet,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { colors } from "../theme/colors";
@@ -56,7 +59,10 @@ export default function FormularioCalificacion({
 }: FormularioCalificacionProps) {
   return (
     <View style={StyleSheet.absoluteFill}>
-      <View style={styles.subModalOverlay}>
+      <KeyboardAvoidingView
+        style={styles.subModalOverlay}
+        behavior={Platform.OS === "ios" ? "padding" : undefined}
+      >
         <TouchableOpacity
           style={styles.subModalBackdropTouch}
           activeOpacity={1}
@@ -82,7 +88,10 @@ export default function FormularioCalificacion({
           </View>
 
           {targetCalificar && (
-            <>
+            <ScrollView
+              keyboardShouldPersistTaps="handled"
+              showsVerticalScrollIndicator={false}
+            >
               <View style={styles.reviewModalTargetBadge}>
                 <Text style={styles.reviewModalTargetBadgeText}>
                   {targetCalificar.rolContraparte === "trabajador"
@@ -159,10 +168,10 @@ export default function FormularioCalificacion({
                   </>
                 )}
               </TouchableOpacity>
-            </>
+            </ScrollView>
           )}
         </View>
-      </View>
+      </KeyboardAvoidingView>
     </View>
   );
 }

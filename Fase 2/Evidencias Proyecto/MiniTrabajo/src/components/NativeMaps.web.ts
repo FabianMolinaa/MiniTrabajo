@@ -3,6 +3,7 @@
 // (Archivo .web.ts, no .tsx: Metro prueba .ts antes que .tsx y tomaría NativeMaps.ts.)
 import React from 'react';
 import { View, Text } from 'react-native';
+import { colors } from '../theme/colors';
 
 export const PROVIDER_DEFAULT = null;
 
@@ -17,13 +18,13 @@ export default class MapView extends React.Component<any> {
       View,
       {
         style: [
-          { alignItems: 'center', justifyContent: 'center', backgroundColor: '#0d1117', padding: 24 },
+          { alignItems: 'center', justifyContent: 'center', backgroundColor: colors.background, padding: 24 },
           this.props.style,
         ],
       },
       React.createElement(
         Text,
-        { style: { color: '#8b949e', textAlign: 'center', fontSize: 14 } },
+        { style: { color: colors.textSecondary, textAlign: 'center', fontSize: 14 } },
         'El mapa solo está disponible en la app móvil (Expo Go / iOS / Android).'
       )
     );

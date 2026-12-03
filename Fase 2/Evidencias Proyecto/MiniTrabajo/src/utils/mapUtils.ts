@@ -57,92 +57,94 @@ export function obtenerCoordenadasTrabajo(trabajo: TrabajoUI): Coordenadas {
   };
 }
 
-export const darkMapStyle = [
+export const lightMapStyle = [
   {
     elementType: 'geometry',
-    stylers: [{ color: '#161b22' }],
+    stylers: [{ color: '#F5F5F3' }],
   },
   {
     elementType: 'labels.text.stroke',
-    stylers: [{ color: '#0d1117' }],
+    stylers: [{ color: '#FFFFFF' }],
   },
   {
     elementType: 'labels.text.fill',
-    stylers: [{ color: '#8b949e' }],
+    stylers: [{ color: '#6E6A66' }],
   },
   {
     featureType: 'administrative.locality',
     elementType: 'labels.text.fill',
-    stylers: [{ color: '#c9d1d9' }],
+    stylers: [{ color: '#44403C' }],
   },
   {
     featureType: 'poi',
     elementType: 'labels.text.fill',
-    stylers: [{ color: '#6e7681' }],
+    stylers: [{ color: '#78716C' }],
   },
   {
     featureType: 'poi.park',
     elementType: 'geometry',
-    stylers: [{ color: '#12231e' }],
+    stylers: [{ color: '#D2E8D2' }],
   },
   {
     featureType: 'poi.park',
     elementType: 'labels.text.fill',
-    stylers: [{ color: '#3fb950' }],
+    stylers: [{ color: '#4B7A4B' }],
   },
   {
     featureType: 'road',
     elementType: 'geometry',
-    stylers: [{ color: '#21262d' }],
+    stylers: [{ color: '#FFFFFF' }],
   },
   {
     featureType: 'road',
     elementType: 'geometry.stroke',
-    stylers: [{ color: '#161b22' }],
+    stylers: [{ color: '#E7E5E4' }],
   },
   {
     featureType: 'road',
     elementType: 'labels.text.fill',
-    stylers: [{ color: '#8b949e' }],
+    stylers: [{ color: '#78716C' }],
   },
   {
     featureType: 'road.highway',
     elementType: 'geometry',
-    stylers: [{ color: '#2b313a' }],
+    stylers: [{ color: '#FFFFFF' }],
   },
   {
     featureType: 'road.highway',
     elementType: 'geometry.stroke',
-    stylers: [{ color: '#1f242c' }],
+    stylers: [{ color: '#D6D3D1' }],
   },
   {
     featureType: 'road.highway',
     elementType: 'labels.text.fill',
-    stylers: [{ color: '#e6edf3' }],
+    stylers: [{ color: '#57534E' }],
   },
   {
     featureType: 'transit',
     elementType: 'geometry',
-    stylers: [{ color: '#161b22' }],
+    stylers: [{ color: '#ECEBE9' }],
   },
   {
     featureType: 'transit.station',
     elementType: 'labels.text.fill',
-    stylers: [{ color: '#58a6ff' }],
+    stylers: [{ color: '#57534E' }],
   },
   {
     featureType: 'water',
     elementType: 'geometry',
-    stylers: [{ color: '#091522' }],
+    stylers: [{ color: '#C8E0F4' }],
   },
   {
     featureType: 'water',
     elementType: 'labels.text.fill',
-    stylers: [{ color: '#388bfd' }],
+    stylers: [{ color: '#5B8FB9' }],
   },
   {
     featureType: 'water',
     elementType: 'labels.text.stroke',
-    stylers: [{ color: '#091522' }],
+    stylers: [{ color: '#FFFFFF' }],
   },
 ];
+
+export const darkMapStyle = lightMapStyle;

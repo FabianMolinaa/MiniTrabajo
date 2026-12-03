@@ -33,7 +33,7 @@ export default function NavegacionPrincipal({ usuarioId }: { usuarioId: string }
         screenOptions={({ route }) => ({
           headerShown: true,
           headerStyle: {
-            backgroundColor: colors.background,
+            backgroundColor: colors.surface,
             elevation: 0,
             shadowOpacity: 0,
             borderBottomWidth: 1,

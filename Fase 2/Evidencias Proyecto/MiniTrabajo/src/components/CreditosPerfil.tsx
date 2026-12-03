@@ -49,7 +49,7 @@ export default function CreditosPerfil({
         <View style={styles.modalSheet}>
           <View style={styles.sheetHeader}>
             <View style={styles.sheetTitleRow}>
-              <Ionicons name="sparkles" size={20} color="#eab308" />
+              <Ionicons name="sparkles" size={20} color={colors.accentBlue} />
               <Text style={styles.sheetTitle}>Tus Créditos</Text>
             </View>
             <TouchableOpacity
@@ -98,7 +98,7 @@ export default function CreditosPerfil({
             >
               <View style={styles.packageInfo}>
                 <View style={styles.packageCreditsRow}>
-                  <Ionicons name="flash" size={16} color="#eab308" />
+                  <Ionicons name="flash" size={16} color={colors.accentBlue} />
                   <Text style={styles.packageCredits}>
                     {pack.creditos} Créditos
                   </Text>

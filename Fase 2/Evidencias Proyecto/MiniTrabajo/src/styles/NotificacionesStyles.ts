@@ -14,7 +14,7 @@ export const notifStyles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     borderWidth: 1.5,
-    borderColor: colors.background,
+    borderColor: colors.surface,
   },
   badgeTexto: {
     color: "#ffffff",

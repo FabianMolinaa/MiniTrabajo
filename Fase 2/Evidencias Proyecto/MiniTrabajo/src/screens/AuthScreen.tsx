@@ -11,6 +11,7 @@ import {
   TouchableWithoutFeedback,
   Keyboard,
   Modal,
+  Image,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { supabase } from "../services/supabase";
@@ -430,7 +431,11 @@ export default function AuthScreen() {
           >
             <View style={styles.header}>
               <View style={styles.logoBadge}>
-                <Ionicons name="flash" size={28} color={colors.accentBlue} />
+                <Image
+                  source={require("../../assets/logo.png")}
+                  style={styles.logoImage}
+                  resizeMode="contain"
+                />
               </View>
               <Text style={styles.title}>Mini-Trabajo</Text>
               <Text style={styles.subtitle}>
@@ -853,12 +858,21 @@ export default function AuthScreen() {
         visible={modalPinVisible}
         onRequestClose={handleCancelarPin}
       >
-        <View style={styles.modalBackdrop}>
+        <KeyboardAvoidingView
+          style={styles.modalBackdrop}
+          behavior={Platform.OS === "ios" ? "padding" : undefined}
+        >
+          <ScrollView
+            style={styles.modalScroll}
+            contentContainerStyle={styles.modalScrollContent}
+            keyboardShouldPersistTaps="handled"
+            showsVerticalScrollIndicator={false}
+          >
           <View style={styles.feedbackCard}>
             <View
               style={[
                 styles.feedbackIconWrap,
-                { backgroundColor: "rgba(59, 130, 246, 0.12)" },
+                { backgroundColor: colors.accentBlueBg },
               ]}
             >
               <Ionicons
@@ -954,7 +968,8 @@ export default function AuthScreen() {
               </TouchableOpacity>
             </View>
           </View>
-        </View>
+          </ScrollView>
+        </KeyboardAvoidingView>
       </Modal>
 
       {/* MODAL RECUPERAR CONTRASEÑA */}
@@ -964,12 +979,21 @@ export default function AuthScreen() {
         visible={modalRecuperarVisible}
         onRequestClose={() => setModalRecuperarVisible(false)}
       >
-        <View style={styles.modalBackdrop}>
+        <KeyboardAvoidingView
+          style={styles.modalBackdrop}
+          behavior={Platform.OS === "ios" ? "padding" : undefined}
+        >
+          <ScrollView
+            style={styles.modalScroll}
+            contentContainerStyle={styles.modalScrollContent}
+            keyboardShouldPersistTaps="handled"
+            showsVerticalScrollIndicator={false}
+          >
           <View style={styles.feedbackCard}>
             <View
               style={[
                 styles.feedbackIconWrap,
-                { backgroundColor: "rgba(56, 189, 248, 0.12)" },
+                { backgroundColor: colors.accentBlueBg },
               ]}
             >
               <Ionicons
@@ -1034,7 +1058,8 @@ export default function AuthScreen() {
               </TouchableOpacity>
             </View>
           </View>
-        </View>
+          </ScrollView>
+        </KeyboardAvoidingView>
       </Modal>
 
       {/* MODAL FEEDBACK GENERAL */}
@@ -1046,7 +1071,16 @@ export default function AuthScreen() {
           setModalFeedback((prev) => ({ ...prev, visible: false }))
         }
       >
-        <View style={styles.modalBackdrop}>
+        <KeyboardAvoidingView
+          style={styles.modalBackdrop}
+          behavior={Platform.OS === "ios" ? "padding" : undefined}
+        >
+          <ScrollView
+            style={styles.modalScroll}
+            contentContainerStyle={styles.modalScrollContent}
+            keyboardShouldPersistTaps="handled"
+            showsVerticalScrollIndicator={false}
+          >
           <View style={styles.feedbackCard}>
             <View
               style={[
@@ -1082,10 +1116,20 @@ export default function AuthScreen() {
                 setModalFeedback((prev) => ({ ...prev, visible: false }))
               }
             >
-              <Text style={styles.btnModalOkText}>Entendido</Text>
+              <Text
+                style={[
+                  styles.btnModalOkText,
+                  modalFeedback.tipo === "error" && {
+                    color: colors.textPrimary,
+                  },
+                ]}
+              >
+                Entendido
+              </Text>
             </TouchableOpacity>
           </View>
-        </View>
+          </ScrollView>
+        </KeyboardAvoidingView>
       </Modal>
     </View>
   );
