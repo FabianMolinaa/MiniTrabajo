@@ -1,32 +1,31 @@
-import { PermissionsAndroid, Platform } from 'react-native';
 import * as Location from 'expo-location';
 
-interface PermisoUbicacion {
+export interface PermisoUbicacion {
   granted: boolean;
   status: 'granted' | 'denied';
+  precise: boolean;
 }
 
-export async function solicitarPermisoUbicacionAproximada(): Promise<PermisoUbicacion> {
-  let granted: boolean;
+function esUbicacionPrecisa(
+  permiso: Location.LocationPermissionResponse,
+): boolean {
+  if (!permiso.granted) return false;
+  if (permiso.android) return permiso.android.accuracy === 'fine';
+  if (permiso.ios) return permiso.ios.accuracy === 'full';
+  return true;
+}
 
-  if (Platform.OS === 'android') {
-    const permiso =
-      PermissionsAndroid.PERMISSIONS.ACCESS_COARSE_LOCATION;
+export async function solicitarPermisoUbicacion(): Promise<PermisoUbicacion> {
+  const actual = await Location.getForegroundPermissionsAsync();
 
-    granted = await PermissionsAndroid.check(permiso);
-
-    if (!granted) {
-      const resultado = await PermissionsAndroid.request(permiso);
-
-      granted = resultado === PermissionsAndroid.RESULTS.GRANTED;
-    }
-  } else {
-    const permiso = await Location.requestForegroundPermissionsAsync();
-    granted = permiso.granted;
-  }
+  const permiso =
+    actual.granted && esUbicacionPrecisa(actual)
+      ? actual
+      : await Location.requestForegroundPermissionsAsync();
 
   return {
-    granted,
-    status: granted ? 'granted' : 'denied',
+    granted: permiso.granted,
+    status: permiso.granted ? 'granted' : 'denied',
+    precise: esUbicacionPrecisa(permiso),
   };
 }

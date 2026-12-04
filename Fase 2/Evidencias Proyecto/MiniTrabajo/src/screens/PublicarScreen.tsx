@@ -32,7 +32,7 @@ import * as Location from "expo-location";
 import { colors } from "../theme/colors";
 import { styles } from "../styles/PublicarStyles";
 import { supabase } from "../services/supabase";
-import { solicitarPermisoUbicacionAproximada } from "../services/permisosUbicacion";
+import { solicitarPermisoUbicacion } from "../services/permisosUbicacion";
 import { aproximarUbicacion, esUbicacionEnRM } from "../utils/ubicacion";
 import { formatearMonedaCLP } from "../utils/functionsTrabajos";
 import {
@@ -279,7 +279,7 @@ export default function PublicarScreen() {
     setObteniendoGPS(true);
 
     try {
-      const permiso = await solicitarPermisoUbicacionAproximada();
+      const permiso = await solicitarPermisoUbicacion();
       if (!permiso.granted) {
         Alert.alert(
           "Ubicación opcional",
@@ -289,7 +289,7 @@ export default function PublicarScreen() {
       }
 
       const posicion = await Location.getCurrentPositionAsync({
-        accuracy: Location.Accuracy.Low,
+        accuracy: Location.Accuracy.Balanced,
       });
 
       if (

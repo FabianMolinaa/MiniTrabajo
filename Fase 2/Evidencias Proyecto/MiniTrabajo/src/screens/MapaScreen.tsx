@@ -22,7 +22,7 @@ import MapView, {
   PROVIDER_DEFAULT,
 } from "../components/NativeMaps";
 import * as Location from "expo-location";
-import { solicitarPermisoUbicacionAproximada } from "../services/permisosUbicacion";
+import { solicitarPermisoUbicacion } from "../services/permisosUbicacion";
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useFocusEffect } from "@react-navigation/native";
@@ -147,7 +147,7 @@ export default function MapaScreen() {
   const obtenerUbicacionUsuario = useCallback(
     async (centrarMapa: boolean = false) => {
       try {
-        const { status } = await solicitarPermisoUbicacionAproximada();
+        const { status } = await solicitarPermisoUbicacion();
         if (status !== "granted") {
           setPermisoUbicacion(false);
           return null;
@@ -155,7 +155,7 @@ export default function MapaScreen() {
         setPermisoUbicacion(true);
 
         const loc = await Location.getCurrentPositionAsync({
-          accuracy: Location.Accuracy.Balanced,
+          accuracy: Location.Accuracy.High,
         });
 
         const coords = {

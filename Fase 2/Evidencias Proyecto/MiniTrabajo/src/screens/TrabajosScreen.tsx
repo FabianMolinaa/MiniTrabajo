@@ -20,7 +20,7 @@ import { abrirWhatsAppTrabajo } from "../services/contactos";
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import * as Location from "expo-location";
-import { solicitarPermisoUbicacionAproximada } from "../services/permisosUbicacion";
+import { solicitarPermisoUbicacion } from "../services/permisosUbicacion";
 import { colors } from "../theme/colors";
 import GaleriaFotos from "../components/GaleriaFotos";
 import {
@@ -183,7 +183,7 @@ export default function TrabajosScreen() {
       try {
         let granted: boolean;
         if (solicitarPermiso) {
-          granted = (await solicitarPermisoUbicacionAproximada()).granted;
+          granted = (await solicitarPermisoUbicacion()).granted;
         } else {
           granted =
             (await Location.getForegroundPermissionsAsync()).status ===
@@ -194,7 +194,7 @@ export default function TrabajosScreen() {
         const pos =
           (await Location.getLastKnownPositionAsync().catch(() => null)) ??
           (await Location.getCurrentPositionAsync({
-            accuracy: Location.Accuracy.Balanced,
+            accuracy: Location.Accuracy.High,
           }).catch(() => null));
         if (!pos) return null;
 
